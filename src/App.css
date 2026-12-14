@@ -95,17 +95,6 @@
   isolation: isolate;
 }
 
-.scene-sun {
-  position: absolute;
-  width: 210px;
-  height: 210px;
-  top: 45px;
-  right: 25px;
-  background: #eee5c9;
-  border-radius: 50%;
-  z-index: -1;
-}
-
 .giraffe {
   display: block;
   width: 100%;
@@ -113,7 +102,9 @@
 }
 
 .scene-caption {
+  min-height: 44px;
   margin: 0;
+  padding: 8px 16px 0;
   text-align: center;
   color: #857565;
   font-size: 13px;
@@ -362,13 +353,7 @@
     max-height: 360px;
   }
 
-  .scene-sun {
-    width: 160px;
-    height: 160px;
-    top: 20px;
-  }
-
-  .food-list {
+    .food-list {
     margin-top: 32px;
     gap: 10px;
   }
@@ -449,12 +434,6 @@
 .food-card:disabled:hover {
   transform: none;
   box-shadow: none;
-}
-
-/* 배경 전환 시 문구 영역 높이 유지 */
-.scene-caption {
-  min-height: 44px;
-  padding: 8px 16px 0;
 }
 
 /* ───────── 헤더·소개·마지막 장면 ───────── */

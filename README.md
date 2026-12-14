@@ -5,6 +5,9 @@
 
 프로젝트 경험을 먹이로 삼아 성장하는 기린을 통해 개발자로서의 역량과 성장 과정을 보여주는 인터랙티브 포트폴리오입니다.
 
+- 배포 사이트: https://girint.github.io/giraffe-portfolio/
+- 저장소: https://github.com/girint/giraffe-portfolio
+
 방문자는 기린과 함께 길을 따라 이동하며 프로젝트 나무를 만나고, 가지에 달린 잎을 선택해 프로젝트를 살펴봅니다. 경험을 먹을 때마다 기린의 목이 길어지고, 더 높은 곳을 바라보게 됩니다.
 
 ---
@@ -204,9 +207,9 @@
 | 순서 | 프로젝트 | 주요 경험 |
 |---|---|---|
 | 01 | 홈페이지 클론 | 직접 구현, 반응형 화면, JavaScript 기능 |
-| 02 | 백엔드·DB·배포 | Flask 백엔드, DB 연동, Docker 배포 |
+| 02 | 풋살 경기 예약 사이트 | Flask 백엔드, SQLAlchemy DB 모델링, 인증·예약 로직 |
 | 03 | YOLO 프로젝트 | 데이터 수집, 라벨링, 학습과 재학습 |
-| 04 | RAG·LLM 챗봇 | 응답 설계, 데이터 저장·조회, 프론트·백엔드 연결 |
+| 04 | AI 챗봇 서비스 | OpenAI API 연동, 프롬프트 설계, 백엔드·DB·PM |
 
 첫 프로젝트 저장소:
 
@@ -219,7 +222,7 @@ https://github.com/girint/firsrt_project
 - 프로젝트 설명은 기능 나열보다 문제 해결과 성장에 집중합니다.
 - 세부 구현은 README와 GitHub로 연결합니다.
 - YOLO 프로젝트는 아동학대 여부를 최종 판단하는 시스템처럼 표현하지 않습니다.
-- DB 종류, 라이브러리, RAG 구성 등은 실제 자료로 확인합니다.
+- DB 종류, 라이브러리, API 구성 등은 실제 자료로 확인합니다.
 
 ### 나무와 먹이의 형태
 
@@ -299,20 +302,18 @@ https://github.com/girint/firsrt_project
 
 ```text
 src/
-├─ App.tsx
-├─ App.css
-├─ index.css
-├─ main.tsx
-└─ assets/
+├─ App.tsx                  # 화면 구성과 상태 관리
+├─ App.css                  # 메인·상세 레이아웃과 화면별 스타일
+├─ index.css                # 전역 스타일
+├─ main.tsx                 # 앱 진입점
+├─ components/
+│  ├─ Giraffe.tsx           # 성장하는 기린 SVG
+│  └─ CopyEmail.tsx         # 이메일 복사 버튼
+├─ data/
+│  └─ projects.ts           # 프로필·프로젝트 데이터
+└─ hooks/
+   └─ useAnimatedGrowth.ts  # 성장 애니메이션 훅
 ```
-
-| 파일 | 역할 |
-|---|---|
-| App.tsx | 프로젝트 데이터, 상태, 화면과 상호작용 |
-| App.css | 메인·상세 레이아웃과 화면별 스타일 |
-| index.css | 전역 스타일 |
-| main.tsx | 앱 진입점 |
-| assets/ | 이미지 및 시각 에셋 |
 
 개편 시 기존 프로젝트 콘텐츠와 상태 로직을 최대한 유지합니다.
 
@@ -327,6 +328,13 @@ src/
 ```bash
 npm install
 npm run dev
+```
+
+빌드와 린트 확인:
+
+```bash
+npm run build
+npm run lint
 ```
 
 개발 서버 종료:
