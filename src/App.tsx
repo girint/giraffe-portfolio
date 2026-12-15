@@ -41,40 +41,63 @@ export default function App() {
   return (
     <div className="app">
       <header className="site-header">
-        <button className="brand" onClick={() => setSelected(null)}>
-          GIRIN<span> / 성장 기록</span>
+        <button
+          className="brand"
+          onClick={() => setSelected(null)}
+          aria-label="홈으로 돌아가기"
+        >
+          GIRIN
+          <span className="brand-dot" aria-hidden="true" />
+          <span className="brand-sub">/ 성장 기록</span>
         </button>
         <div className="header-right">
           <span className="header-note">더 높이, 더 단단하게.</span>
           <nav className="header-links" aria-label="바로가기">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            <a
+              className="header-link is-primary"
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub
             </a>
             {profile.resume && (
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
+              <a
+                className="header-link"
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 이력서
               </a>
             )}
             {profile.email && <CopyEmail email={profile.email} label="연락처" />}
           </nav>
         </div>
+        <div className="header-stripe" aria-hidden="true" />
       </header>
 
       <main>
         {project === null ? (
           <section className="home panel" key="home">
             <div className="introduction">
-              <p className="eyebrow">A JOURNEY OF GROWTH</p>
+              <p className="eyebrow">
+                <span>A JOURNEY OF GROWTH</span>
+                <span className="eyebrow-line" aria-hidden="true" />
+              </p>
               <h1>
                 이 기린은
                 <br />
-                경험을 먹고
+                <span className="title-highlight">경험</span>을 먹고
                 <br />
-                자랍니다<span>.</span>
+                자랍니다<span className="title-period">.</span>
               </h1>
               <p className="identity">
-                {profile.name && `${profile.name} · `}
-                {profile.role} · Python · Flask · SQL · JavaScript
+                <strong>
+                  {profile.name && `${profile.name} · `}
+                  {profile.role}
+                </strong>
+                <span>Python · Flask · SQL · JavaScript</span>
               </p>
               <p className="intro-description">
                 화면을 만드는 것에서 시작해,
@@ -83,13 +106,30 @@ export default function App() {
                 <br />
                 프로젝트를 살펴보고 경험을 먹여주세요.
               </p>
-              <div className="progress" aria-live="polite">
-                쌓인 경험 <strong>{growth}</strong> / 4
+              <div
+                className="progress"
+                aria-live="polite"
+                aria-label={`쌓인 경험 ${growth} / 4`}
+              >
+                <span className="progress-label">쌓인 경험</span>
+                <strong>{growth}</strong>
+                <span className="progress-total">/ 4</span>
+                <span className="progress-segments" aria-hidden="true">
+                  {projects.map((item, index) => (
+                    <span
+                      className={index < growth ? 'is-filled' : ''}
+                      key={item.id}
+                    />
+                  ))}
+                </span>
               </div>
             </div>
 
             <div className="scene">
               <Giraffe growth={animatedGrowth} />
+              <p className="scene-badge" aria-hidden="true">
+                경험을 먹이면 목이 자라요 ↑
+              </p>
               <p className="scene-caption" aria-live="polite">
                 {isGrowing
                   ? '경험이 쌓이며, 새로운 풍경이 열리고 있습니다.'
@@ -99,35 +139,55 @@ export default function App() {
               </p>
             </div>
 
-            <div className="food-list" aria-label="프로젝트 먹이">
-              {projects.map((item, index) => {
-                const completed = fedIds.includes(item.id)
+            <section className="menu-section" aria-labelledby="menu-title">
+              <div className="menu-heading">
+                <h2 id="menu-title">오늘의 경험 메뉴</h2>
+                <p>EXPERIENCE MENU — 골라서 먹여주세요</p>
+              </div>
 
-                return (
-                  <button
-                    className={`food-card ${completed ? 'is-fed' : ''}`}
-                    key={item.id}
-                    onClick={() => setSelected(index)}
-                    disabled={isGrowing}
-                  >
-                    <span className="food-top">
-                      <span className="leaf" aria-hidden="true" />
-                      <span>
-                        {completed ? '경험 완료 ✓' : `EXPERIENCE 0${index + 1}`}
+              <div className="food-list" aria-label="프로젝트 먹이">
+                {projects.map((item, index) => {
+                  const completed = fedIds.includes(item.id)
+
+                  return (
+                    <button
+                      className={`food-card ${completed ? 'is-fed' : ''}`}
+                      key={item.id}
+                      onClick={() => setSelected(index)}
+                      disabled={isGrowing}
+                      aria-label={`${item.name}, ${item.capability}${
+                        completed ? ', 경험 완료' : ''
+                      }`}
+                    >
+                      <span className="food-ghost-number" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
-                    </span>
-                    <h2>{item.name}</h2>
-                    <p>{item.capability}</p>
-                    <span className="food-link">경험 살펴보기 ↗</span>
-                  </button>
-                )
-              })}
-            </div>
+                      <span className="food-top">
+                        <span className="leaf" aria-hidden="true" />
+                        <span>
+                          {completed
+                            ? '경험 완료 ✓'
+                            : `EXPERIENCE 0${index + 1}`}
+                        </span>
+                      </span>
+                      <h3>{item.name}</h3>
+                      <p>{item.capability}</p>
+                      <span className="food-link">
+                        {completed ? '다시 살펴보기 ↗' : '경험 살펴보기 ↗'}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
 
             {growth === 4 && !isGrowing && (
               <div className="finale">
+                <p className="finale-eyebrow">GROWTH COMPLETE</p>
                 <p className="finale-title">단단히 딛고, 더 높은 곳으로.</p>
-                <p>아직 만나지 않은 경험들이 기다리고 있습니다.</p>
+                <p className="finale-description">
+                  아직 만나지 않은 경험들이 기다리고 있습니다.
+                </p>
                 <div className="finale-links">
                   <a href={profile.github} target="_blank" rel="noopener noreferrer">
                     GitHub ↗
@@ -150,26 +210,44 @@ export default function App() {
 
             <div className="detail-layout">
               <aside className="bone-navigation" aria-label="성장 단계">
-                <p className="eyebrow">GROWTH STRUCTURE</p>
+                <p className="eyebrow">
+                  <span>GROWTH STRUCTURE</span>
+                </p>
                 <div className="bone-list">
-                  {projects.map((item, index) => (
-                    <button
-                      key={item.id}
-                      className={`bone ${selected === index ? 'active' : ''}`}
-                      onClick={() => setSelected(index)}
-                      aria-current={selected === index ? 'step' : undefined}
-                      aria-label={`${index + 1}단계 ${item.name}`}
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </button>
-                  ))}
+                  {projects.map((item, index) => {
+                    const completed = fedIds.includes(item.id)
+
+                    return (
+                      <button
+                        key={item.id}
+                        className={`bone ${selected === index ? 'active' : ''} ${
+                          completed ? 'is-fed' : ''
+                        }`}
+                        onClick={() => setSelected(index)}
+                        aria-current={selected === index ? 'step' : undefined}
+                        aria-label={`${index + 1}단계 ${item.name}${
+                          completed ? ', 경험 완료' : ''
+                        }`}
+                      >
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        {completed && (
+                          <span className="bone-check" aria-hidden="true">
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
                 </div>
                 <p className="bone-note">경험이 성장을 지탱합니다.</p>
               </aside>
 
               <article className="project-content">
                 <p className="eyebrow">
-                  EXPERIENCE 0{(selected ?? 0) + 1} / {project.name}
+                  <span>
+                    EXPERIENCE 0{(selected ?? 0) + 1} / {project.name}
+                  </span>
+                  <span className="eyebrow-line" aria-hidden="true" />
                 </p>
                 <h1>{project.title}</h1>
                 <p className="project-description">{project.description}</p>
@@ -235,7 +313,12 @@ export default function App() {
                 </p>
 
                 <div className="detail-actions">
-                  <a href={project.repository} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="repository-link"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     GitHub에서 구현 과정 보기 ↗
                   </a>
 
@@ -263,7 +346,9 @@ export default function App() {
 
       <footer className="site-footer">
         <span>계속 배우고, 연결하고, 성장합니다.</span>
-        <span>PORTFOLIO{profile.name && ` — ${profile.name}`}</span>
+        <span className="footer-portfolio">
+          PORTFOLIO{profile.name && ` — ${profile.name}`}
+        </span>
       </footer>
 
       {zoom && (
